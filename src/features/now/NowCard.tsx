@@ -78,13 +78,13 @@ export function NowCard({ now, onComplete, onSkip }: Props) {
           <div className="flex items-center gap-1">
             <button
               onClick={() => onComplete(catchUp.id)}
-              className="tap-scale rounded-[8px] px-3 py-1.5 text-[13px] font-medium text-[var(--accent)]"
+              className="tap-scale inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] px-3 text-[14px] font-medium text-[var(--accent)]"
             >
               Yes
             </button>
             <button
               onClick={() => onSkip(catchUp.id)}
-              className="rounded-[8px] px-3 py-1.5 text-[13px] text-[var(--text-faint)] hover:text-[var(--text-dim)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] px-3 text-[14px] text-[var(--text-faint)] hover:text-[var(--text-dim)]"
             >
               No
             </button>
