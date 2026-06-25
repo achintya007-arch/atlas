@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Atlas design tokens — calm, low-contrast, single accent. A warm near-black
+ * canvas with soft off-white text and one emerald accent. Whitespace and
+ * restraint do the work; colour is used only to mean something.
+ */
+:root {
+  --bg: #0b0d0c;
+  --bg-raised: #141816;
+  --bg-overlay: #1a201d;
+  --border: #232a27;
+  --border-strong: #313a36;
+
+  --text: #e9ece9;
+  --text-dim: #9aa39e;
+  --text-faint: #7c867f; /* lifted to clear WCAG AA on small labels */
+
+  --accent: #34b88a; /* emerald — the single accent */
+  --accent-dim: #1f7d5e;
+  --gold: #d9b574; /* reserved for earned, rare moments */
+
+  --good: #34b88a;
+  --warn: #d9b574;
+  --danger: #c97a6d; /* muted, never alarming */
+
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  /* Respect notches / home indicators so installed Atlas feels native. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Calm focus ring — visible for keyboard users, never noisy. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm motion, hand-rolled — no animation library for a fade and a tap. */
+@keyframes atlas-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.atlas-fade-in {
+  animation: atlas-fade-in 0.25s ease-out both;
+}
+
+.tap-scale {
+  transition: transform 0.12s ease;
+}
+
+.tap-scale:active {
+  transform: scale(0.97);
+}
