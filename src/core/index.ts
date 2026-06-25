@@ -7,4 +7,5 @@ export { weekdayOf, isISODate, isValidMinutes } from './time/date';
 export { generateInstances } from './planning/generateInstances';
 export { evaluateFloor, type FloorStatus } from './floor/evaluateFloor';
 export { resolveNow, type NowState } from './now/resolveNow';
+export { projectDay, type TodayItem, type TimelineState } from './today/projectDay';
 export { seasonProfile } from './season/seasonProfiles';

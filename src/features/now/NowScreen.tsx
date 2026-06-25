@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useNow } from './useNow';
+import type { AtlasView, AtlasIntents } from './useNow';
 import { NowCard } from './NowCard';
 import { DailyClose } from '@/features/close/DailyClose';
 import { MoreSheet } from '@/features/data/MoreSheet';
@@ -14,8 +14,7 @@ type Sheet = 'none' | 'close' | 'more';
  * the foot, the day's close within reach. Everything shown here is derived state
  * from the engine; this component renders and dispatches, nothing more.
  */
-export function NowScreen() {
-  const { view, intents } = useNow();
+export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIntents }) {
   const [sheet, setSheet] = useState<Sheet>('none');
 
   if (!view.ready || view.now === null) {

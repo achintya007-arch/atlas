@@ -40,5 +40,10 @@ Stopped for several seconds trying to understand the schedule.
 
 ## Entries
 
-_None yet — Atlas has not been lived in long enough. Add the first real one the
-day something genuinely gets in your way._
+### 2026-06-25
+
+Trying to actually use Atlas to run my day.
+
+The NOW screen gives the single next move, which is correct — but I couldn't tell
+where I was in the day as a whole. I couldn't see my full schedule or sense my
+progress through it, so I couldn't build trust in what Atlas was showing me.

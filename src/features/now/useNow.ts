@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { resolveNow, type NowState } from '@/core';
+import { resolveNow, projectDay, type NowState, type TodayItem } from '@/core';
 import type { DailyClose, ISODate, Season } from '@/core/types';
 import { nowMinutes, todayISO } from '@/lib/clock';
 import {
@@ -22,6 +22,8 @@ export interface AtlasView {
   readonly minute: number;
   readonly season: Season;
   readonly now: NowState | null;
+  /** The full day as a chronological projection — powers the TODAY view. */
+  readonly today: TodayItem[];
   readonly closedToday: boolean;
 }
 
@@ -46,6 +48,7 @@ export function useNow(): { view: AtlasView; intents: AtlasIntents } {
     minute: nowMinutes(),
     season: 'semester',
     now: null,
+    today: [],
     closedToday: false,
   });
 
@@ -60,6 +63,7 @@ export function useNow(): { view: AtlasView; intents: AtlasIntents } {
       minute,
       season,
       now: resolveNow(blocks, minute, season),
+      today: projectDay(blocks, minute),
       closedToday: close !== undefined,
     });
   }, []);

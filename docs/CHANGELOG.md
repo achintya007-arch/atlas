@@ -8,6 +8,26 @@ from [FRICTION.md](./FRICTION.md)).
 This is single-user software; "release" means a production deploy of Atlas to the
 phone, not a public package.
 
+## [0.1.1] — 2026-06-25 — TODAY view
+
+### Added
+- **TODAY view** — a second, calm projection of the day's generated instances in
+  chronological order: per-block state (done / skipped / current / missed /
+  upcoming), Floor indicators, and tap-to-mark Done / Skip / Undo. NOW stays the
+  default screen; a small NOW/TODAY switch sits at the top.
+- **`projectDay`** — a pure engine function that classifies each block's place in
+  the day's timeline. TODAY is a projection of the existing engine, not a new
+  scheduler.
+
+### Why
+The first friction from real use: NOW correctly answers "what should I do right
+now?" but gave no sense of *where I am in the day*, which blocked building trust in
+the schedule. TODAY answers "where am I in today's journey?" Both views reuse the
+same generated instances and the same completion intents — no duplicated logic.
+
+### Friction that motivated it
+[FRICTION.md](./FRICTION.md) — 2026-06-25.
+
 ## [0.1.0] — 2026-06-25 — Foundation
 
 The first complete, daily-usable Atlas. Philosophy and architecture frozen.

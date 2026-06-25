@@ -9,6 +9,13 @@ of *what* and one of *why*. Newest first.
 
 ---
 
+### 2026-06-25 — Added a NOW/TODAY view switch; hoisted `useNow` to a shell
+Introduced `AtlasShell` holding a single `useNow`; NOW and TODAY are sibling
+projections that share one loaded data source (instant switch, shared state, no
+reload). NOW's UI and behaviour are unchanged — only its data source moved up one
+level. **Why:** add the second view without duplicating the engine or reloading on
+switch, while keeping the "one move" NOW screen intact.
+
 ### 2026-06-25 — Catch-up Yes/No enlarged to 44px thumb targets
 The only sub-44px *actionable* controls; too small for confident one-handed phone
 use. **Why:** phone-first; touch targets must meet the 44px minimum.
