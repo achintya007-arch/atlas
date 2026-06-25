@@ -18,7 +18,7 @@ the hard-won reasoning.
 ## Decision
 
 Freeze the product philosophy into a single canonical document —
-[`CONSTITUTION.md`](../../CONSTITUTION.md) — and from that point evaluate every
+[`CONSTITUTION.md`](../CONSTITUTION.md) — and from that point evaluate every
 future decision *against* it rather than reopening it. "Optimize code, not
 philosophy." Architecture serves the Constitution; when a proposal conflicts with
 it, the proposal is wrong, not the Constitution.

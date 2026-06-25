@@ -10,7 +10,7 @@ genuinely considered, why this one won, and the consequences we accepted.
 
 All records below are **Accepted and frozen as of 2026-06-25** (Atlas v0.1
 Foundation). The product philosophy they implement lives in
-[`../../CONSTITUTION.md`](../../CONSTITUTION.md).
+[`../CONSTITUTION.md`](../CONSTITUTION.md).
 
 | # | Decision |
 | --- | --- |

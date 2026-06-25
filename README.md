@@ -5,7 +5,7 @@ A personal operating system. One move at a time.
 Atlas answers a single question every time it is opened: **what is the best next
 move, right now?** It is single-user, offline-first, and has no backend — your
 data never leaves your device. The product philosophy is frozen in
-[`CONSTITUTION.md`](./CONSTITUTION.md); read that first to understand *why* Atlas
+[`CONSTITUTION.md`](./docs/CONSTITUTION.md); read that first to understand *why* Atlas
 is shaped the way it is.
 
 This is a completely standalone repository. It depends on nothing outside this
@@ -79,6 +79,14 @@ Everything lives in IndexedDB on your device. From the in-app season/data sheet
 you can **Export** a single versioned JSON backup and **Import** it on any device
 — validated, with an automatic safety copy taken before any overwrite. If every
 server on earth vanished, Atlas would keep working exactly as before.
+
+## Documentation
+
+The full documentation system lives in [`docs/`](./docs/) — vision
+([FOUNDATION](./docs/FOUNDATION.md)), philosophy ([CONSTITUTION](./docs/CONSTITUTION.md)),
+decision records ([adr/](./docs/adr/)), and the living logs (roadmap, changelog,
+friction, decisions, ideas, known limitations, user manual, principles, release
+checklist). Start at [docs/README.md](./docs/README.md).
 
 ## Tech
 
