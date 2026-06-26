@@ -9,6 +9,14 @@ of *what* and one of *why*. Newest first.
 
 ---
 
+### 2026-06-26 — Visual identity: "The Instrument" (petrol + gold, readouts, no cards)
+Canvas → petrol `#161A20`; the single live signal → gold `#E0B36A` (muted emerald means
+only "done"); type → Space Grotesk + JetBrains Mono (numerics are tabular readouts);
+cards → hairline calibration; time and session → instrument tracks. **Why:** instruments
+are trust objects — the visual language of calibration *is* the visual language of trust.
+Presentation-only; architecture, logic, offline-first and accessibility all untouched.
+The accent moved off emerald because emerald-on-dark is the productivity-app uniform.
+
 ### 2026-06-26 — Execution hero adapts to what Atlas honestly knows
 The block hero is the current step only when the guide is a real sequence (Gym);
 otherwise it's today's focus, and for open blocks with no focus it becomes a prompt

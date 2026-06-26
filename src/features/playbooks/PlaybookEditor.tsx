@@ -143,7 +143,7 @@ function EditForm({
           </button>
           <button
             onClick={() => void save()}
-            className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 text-[15px] font-medium text-[#06130e]"
+            className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 text-[15px] font-medium text-[var(--on-accent)]"
           >
             Save
           </button>

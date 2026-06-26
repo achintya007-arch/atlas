@@ -8,6 +8,24 @@ from [FRICTION.md](./FRICTION.md)).
 This is single-user software; "release" means a production deploy of Atlas to the
 phone, not a public package.
 
+## [0.3.0] — 2026-06-26 — "The Instrument" visual language
+
+### Changed (presentation only — no logic touched)
+- A cohesive visual identity: Atlas now reads like a precision instrument, not a
+  productivity app. Petrol-metal canvas (`#161A20`), **gold (`#E0B36A`) as the single
+  live/now signal** (muted emerald reserved strictly for "done"), Space Grotesk +
+  JetBrains Mono (every numeric is a tabular readout), calibrated time and session
+  tracks, and hairline structure instead of cards.
+- Applied across the execution screen, NOW, and TODAY; the Close and sheets inherit
+  the system through shared tokens.
+
+### Why
+Architecturally Atlas was excellent but felt like "a well-built productivity app."
+Instruments are trust objects — calibration, readouts, and luminance-encoded state
+make information read as *measured*, not typed. The unit of design became the
+unanswered question, not the pixel. Engine, offline-first, accessibility, and all
+42 tests preserved.
+
 ## [0.2.0] — 2026-06-26 — The execution experience
 
 ### Added / changed

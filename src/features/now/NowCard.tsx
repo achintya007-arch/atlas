@@ -24,7 +24,9 @@ export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
       {current ? (
         <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-raised)] p-6">
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">
-            <span>{mode === 'prescription' ? 'Now' : 'Suggested'}</span>
+            <span className={mode === 'prescription' ? 'text-[var(--accent)]' : undefined}>
+              {mode === 'prescription' ? 'Now' : 'Suggested'}
+            </span>
             <span aria-hidden>·</span>
             <span>{PILLAR_LABEL[current.pillar]}</span>
           </div>
@@ -32,9 +34,7 @@ export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
           <h1 className="mt-3 text-[28px] font-semibold leading-tight text-[var(--text)]">
             {current.title}
           </h1>
-          <p className="tabular mt-1 text-[13px] text-[var(--text-dim)]">
-            {rangeLabel(current.start, current.end)}
-          </p>
+          <p className="num mt-1 text-[13px] text-[var(--text-dim)]">{rangeLabel(current.start, current.end)}</p>
 
           {current.guide && (
             <button
@@ -48,7 +48,7 @@ export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
           <div className="mt-6 flex items-center gap-3">
             <button
               onClick={() => onComplete(current.id)}
-              className="tap-scale rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 py-3 text-[15px] font-medium text-[#06130e]"
+              className="tap-scale rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 py-3 text-[15px] font-medium text-[var(--on-accent)]"
             >
               Done
             </button>
@@ -65,8 +65,8 @@ export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
           <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Open time</div>
           <h1 className="mt-3 text-[24px] font-semibold leading-tight text-[var(--text)]">Yours to choose.</h1>
           {next ? (
-            <p className="tabular mt-2 text-[13px] text-[var(--text-dim)]">
-              Next: {next.title} at {minutesToLabel(next.start)}
+            <p className="mt-2 text-[13px] text-[var(--text-dim)]">
+              Next: {next.title} at <span className="num">{minutesToLabel(next.start)}</span>
             </p>
           ) : (
             <p className="mt-2 text-[13px] text-[var(--text-dim)]">Nothing scheduled ahead today.</p>
@@ -75,8 +75,8 @@ export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
       )}
 
       {current && next && (
-        <p className="tabular text-[12px] text-[var(--text-faint)]">
-          Next: {next.title} · {minutesToLabel(next.start)}
+        <p className="text-[12px] text-[var(--text-faint)]">
+          Next: {next.title} · <span className="num">{minutesToLabel(next.start)}</span>
         </p>
       )}
 

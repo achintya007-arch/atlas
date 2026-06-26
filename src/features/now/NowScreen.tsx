@@ -118,16 +118,14 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
   );
 }
 
-function FloorDots({ required, done, met }: { required: number; done: number; met: boolean }) {
-  if (required === 0) return <span className="h-2 w-2 rounded-full bg-[var(--text-faint)]" aria-hidden />;
+function FloorDots({ required, done }: { required: number; done: number; met: boolean }) {
+  if (required === 0) return <span className="h-[10px] w-[3px] bg-[var(--text-faint)]" aria-hidden />;
   return (
-    <div className="flex items-center gap-1.5" aria-hidden>
+    <div className="flex items-center gap-1" aria-hidden>
       {Array.from({ length: required }).map((_, i) => (
         <span
           key={i}
-          className={`h-2 w-2 rounded-full ${
-            i < done ? (met ? 'bg-[var(--accent)]' : 'bg-[var(--accent-dim)]') : 'bg-[var(--border-strong)]'
-          }`}
+          className={`h-[10px] w-[3px] ${i < done ? 'bg-[var(--done)]' : 'bg-[var(--border-strong)]'}`}
         />
       ))}
     </div>

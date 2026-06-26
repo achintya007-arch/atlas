@@ -3,31 +3,35 @@
 @tailwind utilities;
 
 /**
- * Atlas design tokens — calm, low-contrast, single accent. A warm near-black
- * canvas with soft off-white text and one emerald accent. Whitespace and
- * restraint do the work; colour is used only to mean something.
+ * Atlas design tokens — "The Instrument". A petrol-metal canvas with layered
+ * panels separated by value and hairlines (never cards). Off-white ink. Gold is
+ * the single live signal — the lit segment of a gauge — used nowhere else; a
+ * muted emerald means only "done". Colour encodes state; it never decorates.
  */
 :root {
-  --bg: #0b0d0c;
-  --bg-raised: #141816;
-  --bg-overlay: #1a201d;
-  --border: #232a27;
-  --border-strong: #313a36;
+  --bg: #161a20; /* petrol canvas */
+  --bg-raised: #1e242c; /* panel */
+  --bg-overlay: #252d36; /* elevated surfaces / sheets */
+  --border: #29333c; /* hairline */
+  --border-strong: #364049;
 
-  --text: #e9ece9;
-  --text-dim: #9aa39e;
-  --text-faint: #7c867f; /* lifted to clear WCAG AA on small labels */
+  --text: #e9edf1;
+  --text-dim: #8a96a2;
+  --text-faint: #5a6671; /* etched micro-labels / the past */
 
-  --accent: #34b88a; /* emerald — the single accent */
-  --accent-dim: #1f7d5e;
-  --gold: #d9b574; /* reserved for earned, rare moments */
+  --accent: #e0b36a; /* gold — the single live / now signal */
+  --accent-dim: #7a6233; /* the spent portion of a track */
+  --on-accent: #17120a; /* dark ink on a gold surface */
+  --gold: #e0b36a;
 
-  --good: #34b88a;
-  --warn: #d9b574;
+  --done: #3e9e78; /* muted emerald — confirmed only */
+  --good: #3e9e78;
+  --warn: #e0b36a;
   --danger: #c97a6d; /* muted, never alarming */
 
-  --radius: 16px;
-  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-tight: 3px;
 }
 
 * {
@@ -70,6 +74,22 @@ body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Every numeric is an instrument readout: monospace, tabular figures. */
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Etched micro-label — the calibration voice (sparingly, instrument style). */
+.etch {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
 /* Calm motion, hand-rolled — no animation library for a fade and a tap. */

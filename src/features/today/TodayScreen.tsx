@@ -87,7 +87,7 @@ export function TodayScreen({ view, intents }: { view: AtlasView; intents: Atlas
 }
 
 const STATE: Record<TimelineState, { time: string; title: string; glyph: string; glyphColor: string }> = {
-  done: { time: 'text-[var(--text-faint)]', title: 'text-[var(--text-faint)] line-through', glyph: '✓', glyphColor: 'text-[var(--accent)]' },
+  done: { time: 'text-[var(--text-faint)]', title: 'text-[var(--text-faint)] line-through', glyph: '✓', glyphColor: 'text-[var(--done)]' },
   skipped: { time: 'text-[var(--text-faint)]', title: 'text-[var(--text-faint)]', glyph: '–', glyphColor: 'text-[var(--text-faint)]' },
   current: { time: 'text-[var(--accent)]', title: 'text-[var(--text)] font-medium', glyph: '•', glyphColor: 'text-[var(--accent)]' },
   missed: { time: 'text-[var(--text-faint)]', title: 'text-[var(--text-dim)]', glyph: '○', glyphColor: 'text-[var(--text-faint)]' },
@@ -124,7 +124,7 @@ function Row({
           state === 'current' ? 'rounded-[10px] bg-[var(--bg-raised)] px-3' : ''
         }`}
       >
-        <span className={`tabular w-[64px] shrink-0 text-[12px] ${s.time}`}>{minutesToLabel(block.start)}</span>
+        <span className={`num w-[64px] shrink-0 text-[12px] ${s.time}`}>{minutesToLabel(block.start)}</span>
         <span className={`flex-1 text-[15px] ${s.title}`}>{block.title}</span>
         {block.isFloor && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-dim)]" aria-label="Floor" />}
         <span className={`w-5 shrink-0 text-center text-[13px] ${s.glyphColor}`} aria-hidden>
@@ -156,7 +156,7 @@ function Action({ children, onClick, primary }: { children: React.ReactNode; onC
     <button
       onClick={onClick}
       className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-4 text-[14px] ${
-        primary ? 'bg-[var(--accent)] font-medium text-[#06130e]' : 'text-[var(--text-dim)]'
+        primary ? 'bg-[var(--accent)] font-medium text-[var(--on-accent)]' : 'text-[var(--text-dim)]'
       }`}
     >
       {children}

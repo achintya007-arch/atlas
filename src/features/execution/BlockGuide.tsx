@@ -75,18 +75,30 @@ export function BlockGuide({
           {!block.identity && !focusLine && <span>{block.title}</span>}
         </div>
 
-        <div className="mt-4">
-          <div className="tabular flex items-center justify-between text-[12px]">
-            <span className="text-[var(--text-faint)]">{rangeLabel(s.time.start, s.time.end)}</span>
-            <span className="text-[var(--text-dim)]">{remainingLabel(s.time.remaining)} left</span>
+        <div className="mt-5">
+          <div className="flex items-end justify-between">
+            <div className="flex items-baseline gap-2">
+              <span className="num text-[36px] leading-none text-[var(--text)]">{s.time.remaining}</span>
+              <span className="etch">min left</span>
+            </div>
+            <span className="num text-[11px] text-[var(--text-faint)]">{rangeLabel(s.time.start, s.time.end)}</span>
           </div>
-          <div className="mt-2 h-[2px] bg-[var(--border)]">
-            <div className="h-[2px] bg-[var(--accent)]" style={{ width: `${Math.round(s.time.progress * 100)}%` }} />
+          <div className="relative mt-3 h-[14px]" aria-hidden>
+            <div className="absolute inset-x-0 top-[6px] h-px bg-[var(--border)]" />
+            <div className="absolute left-0 top-[6px] h-px bg-[var(--accent-dim)]" style={{ width: `${Math.round(s.time.progress * 100)}%` }} />
+            <div
+              className="absolute top-[1px] h-[12px] w-[2px] bg-[var(--accent)]"
+              style={{ left: `calc(${Math.round(s.time.progress * 100)}% - 1px)` }}
+            />
           </div>
         </div>
 
         <div className="flex flex-1 flex-col justify-center py-8">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">
+          <div
+            className={`text-[11px] uppercase tracking-[0.18em] ${
+              s.hero.kind === 'action' ? 'text-[var(--accent)]' : 'text-[var(--text-faint)]'
+            }`}
+          >
             {s.hero.kind === 'action' ? 'Now' : "Today's focus"}
           </div>
           {needsFocus ? (
@@ -107,21 +119,25 @@ export function BlockGuide({
 
         {s.stepCount > 0 && (
           <div className="border-t border-[var(--border)] pt-4">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-end gap-[5px]" aria-hidden>
               {s.steps.map((st, i) => (
                 <span
                   key={st.step.id}
-                  className={`h-[3px] flex-1 ${
-                    st.checked ? 'bg-[var(--accent)]' : i === s.currentIndex ? 'bg-[var(--text)]' : 'bg-[var(--border-strong)]'
+                  className={`flex-1 ${
+                    i === s.currentIndex
+                      ? 'h-[14px] bg-[var(--accent)]'
+                      : st.checked
+                        ? 'h-[5px] bg-[var(--accent-dim)]'
+                        : 'h-[5px] bg-[var(--border-strong)]'
                   }`}
                 />
               ))}
             </div>
-            <div className="tabular mt-2 flex items-center justify-between text-[12px] text-[var(--text-faint)]">
-              <span>
-                {s.currentStep ? `Step ${s.currentIndex + 1} of ${s.stepCount}` : `All ${s.stepCount} done`}
+            <div className="mt-2 flex items-center justify-between">
+              <span className="etch">
+                {s.currentStep ? `Step ${s.currentIndex + 1} / ${s.stepCount}` : `All ${s.stepCount} done`}
               </span>
-              {s.nextStepTitle && <span>Next · {s.nextStepTitle}</span>}
+              {s.nextStepTitle && <span className="etch">Next — {s.nextStepTitle}</span>}
             </div>
           </div>
         )}
@@ -212,7 +228,7 @@ export function BlockGuide({
               </button>
               <button
                 onClick={() => s.currentStep && void intents.toggleStep(block.id, s.currentStep.id)}
-                className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 text-[15px] font-medium text-[#06130e]"
+                className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 text-[15px] font-medium text-[var(--on-accent)]"
               >
                 Mark done
               </button>
@@ -220,7 +236,7 @@ export function BlockGuide({
           ) : (
             <button
               onClick={() => void intents.complete(block.id).then(onClose)}
-              className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-6 text-[15px] font-medium text-[#06130e]"
+              className="tap-scale min-h-[44px] rounded-[var(--radius-sm)] bg-[var(--accent)] px-6 text-[15px] font-medium text-[var(--on-accent)]"
             >
               Complete
             </button>
@@ -229,11 +245,6 @@ export function BlockGuide({
       </div>
     </Sheet>
   );
-}
-
-function remainingLabel(min: number): string {
-  if (min >= 60) return `${Math.floor(min / 60)}h ${min % 60}m`;
-  return `${min} min`;
 }
 
 function DetailLabel({ children }: { children: React.ReactNode }) {

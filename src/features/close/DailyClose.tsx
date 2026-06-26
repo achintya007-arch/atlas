@@ -91,7 +91,7 @@ export function DailyClose({ date, existing, onSave, onDismiss }: Props) {
           onClick={() =>
             energy && onSave({ date, energy, mood: mood.trim(), landed: landed.trim(), closedAt: Date.now() })
           }
-          className="tap-scale rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 py-3 text-[15px] font-medium text-[#06130e] disabled:opacity-40"
+          className="tap-scale rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 py-3 text-[15px] font-medium text-[var(--on-accent)] disabled:opacity-40"
         >
           Save
         </button>
