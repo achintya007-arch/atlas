@@ -12,8 +12,11 @@ import {
   reopenBlock,
   saveClose,
   seedIfEmpty,
+  setNotes,
+  setObjective,
   setSeason,
   skipBlock,
+  toggleStep,
 } from '@/lib/atlas/dayService';
 
 export interface AtlasView {
@@ -33,6 +36,9 @@ export interface AtlasIntents {
   reopen: (id: string) => Promise<void>;
   changeSeason: (season: Season) => Promise<void>;
   close: (close: DailyClose) => Promise<void>;
+  setObjective: (id: string, objective: string) => Promise<void>;
+  toggleStep: (id: string, stepId: string) => Promise<void>;
+  setNotes: (id: string, notes: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -100,6 +106,18 @@ export function useNow(): { view: AtlasView; intents: AtlasIntents } {
     },
     close: async (close) => {
       await saveClose(close);
+      await refresh();
+    },
+    setObjective: async (id, objective) => {
+      await setObjective(id, objective);
+      await refresh();
+    },
+    toggleStep: async (id, stepId) => {
+      await toggleStep(id, stepId);
+      await refresh();
+    },
+    setNotes: async (id, notes) => {
+      await setNotes(id, notes);
       await refresh();
     },
     refresh,

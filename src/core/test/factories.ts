@@ -1,4 +1,4 @@
-import type { Block, BlockKind, BlockStatus, Template } from '@/core/types';
+import type { Block, BlockKind, BlockStatus, Playbook, Template } from '@/core/types';
 
 /**
  * Tiny builders so tests read as intent, not boilerplate. Not part of the
@@ -22,6 +22,18 @@ export function block(overrides: Partial<Block> = {}): Block {
     fixed: overrides.fixed ?? false,
     isFloor: overrides.isFloor ?? false,
     status: (overrides.status ?? 'pending') as BlockStatus,
+    ...overrides,
+  };
+}
+
+export function playbook(overrides: Partial<Playbook> = {}): Playbook {
+  seq += 1;
+  return {
+    id: overrides.id ?? `pb${seq}`,
+    title: overrides.title ?? 'Playbook',
+    version: overrides.version ?? 1,
+    updatedAt: overrides.updatedAt ?? 0,
+    steps: overrides.steps ?? [{ id: 's1', title: 'Step one' }],
     ...overrides,
   };
 }

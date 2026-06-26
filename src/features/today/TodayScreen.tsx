@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { AtlasView, AtlasIntents } from '@/features/now/useNow';
 import type { TimelineState, TodayItem } from '@/core';
 import { minutesToLabel, longDate } from '@/lib/format';
+import { BlockGuide } from '@/features/execution/BlockGuide';
 
 /**
  * TODAY — "where am I in today's journey?" A flat, calm projection of the same
@@ -13,6 +14,7 @@ import { minutesToLabel, longDate } from '@/lib/format';
  */
 export function TodayScreen({ view, intents }: { view: AtlasView; intents: AtlasIntents }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [guideId, setGuideId] = useState<string | null>(null);
 
   if (!view.ready) {
     return (
@@ -60,10 +62,26 @@ export function TodayScreen({ view, intents }: { view: AtlasView; intents: Atlas
                 void intents.reopen(item.block.id);
                 setOpenId(null);
               }}
+              onOpen={() => setGuideId(item.block.id)}
             />
           ))
         )}
       </section>
+
+      {guideId &&
+        (() => {
+          const block = items.find((i) => i.block.id === guideId)?.block;
+          return block ? (
+            <BlockGuide
+              block={block}
+              minute={view.minute}
+              next={view.now?.next ? { title: view.now.next.title, start: view.now.next.start } : null}
+              floor={view.now?.floor ?? null}
+              intents={intents}
+              onClose={() => setGuideId(null)}
+            />
+          ) : null;
+        })()}
     </main>
   );
 }
@@ -83,6 +101,7 @@ function Row({
   onComplete,
   onSkip,
   onReopen,
+  onOpen,
 }: {
   item: TodayItem;
   open: boolean;
@@ -90,6 +109,7 @@ function Row({
   onComplete: () => void;
   onSkip: () => void;
   onReopen: () => void;
+  onOpen: () => void;
 }) {
   const { block, state } = item;
   const s = STATE[state];
@@ -124,6 +144,7 @@ function Row({
               <Action onClick={onSkip}>Skip</Action>
             </>
           )}
+          {block.guide && <Action onClick={onOpen}>Open</Action>}
         </div>
       )}
     </div>

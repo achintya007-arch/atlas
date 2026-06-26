@@ -9,6 +9,25 @@ of *what* and one of *why*. Newest first.
 
 ---
 
+### 2026-06-26 — Execution hero adapts to what Atlas honestly knows
+The block hero is the current step only when the guide is a real sequence (Gym);
+otherwise it's today's focus, and for open blocks with no focus it becomes a prompt
+for the one input only the user has. **Why:** never fabricate guidance — faking
+certainty costs more trust than an honest blank. (The Atlas Principle.)
+
+### 2026-06-26 — Only Gym keeps steps; Deep Work / Relationship / Class are stepless
+Step-wizards made non-sequential blocks feel like a checklist app and bark
+instructions ("Phone away" as a relationship hero). **Why:** the interaction should
+match the activity's nature — sequence vs posture vs capture — not a uniform checklist.
+
+### 2026-06-26 — Time is first-class on the execution screen
+Start–end, remaining, and a progress hairline are always present. **Why:** the user
+must never calculate time; it's execution context, not metadata.
+
+### 2026-06-26 — Snapshot the Main Goal (identity) onto each instance
+**Why:** so the rail can honestly show the long-term goal a block ladders up to,
+with no lookup, frozen like the rest of the instance.
+
 ### 2026-06-25 — Added a NOW/TODAY view switch; hoisted `useNow` to a shell
 Introduced `AtlasShell` holding a single `useNow`; NOW and TODAY are sibling
 projections that share one loaded data source (instant switch, shared state, no

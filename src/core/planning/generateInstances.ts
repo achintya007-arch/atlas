@@ -1,5 +1,6 @@
-import type { Block, ISODate, Template } from '@/core/types';
+import type { Block, ISODate, Playbook, Template } from '@/core/types';
 import { weekdayOf } from '@/core/time/date';
+import { snapshotPlaybook } from '@/core/playbook/snapshotPlaybook';
 
 /**
  * Materialize the Blocks for a single day from a set of Templates.
@@ -12,9 +13,18 @@ import { weekdayOf } from '@/core/time/date';
  *
  * Status and completion are applied *after* generation by merging with stored
  * instances in the db layer; this function has no knowledge of what was done.
+ *
+ * When a template references a playbook, the block snapshots that playbook's
+ * content as a frozen `guide`. A missing playbook is handled gracefully (no
+ * guide) so generation never fails on a dangling reference.
  */
-export function generateInstances(templates: readonly Template[], date: ISODate): Block[] {
+export function generateInstances(
+  templates: readonly Template[],
+  playbooks: readonly Playbook[],
+  date: ISODate,
+): Block[] {
   const weekday = weekdayOf(date);
+  const playbookById = new Map(playbooks.map((p) => [p.id, p]));
   const blocks: Block[] = [];
 
   for (const t of templates) {
@@ -27,7 +37,7 @@ export function generateInstances(templates: readonly Template[], date: ISODate)
 
     if (!occurs) continue;
 
-    blocks.push({
+    const base: Block = {
       id: `${t.id}:${date}`,
       templateId: t.id,
       date,
@@ -39,7 +49,13 @@ export function generateInstances(templates: readonly Template[], date: ISODate)
       fixed: t.fixed,
       isFloor: t.isFloor,
       status: 'pending',
-    });
+    };
+
+    const withIdentity = t.identity ? { ...base, identity: t.identity } : base;
+    const playbook = t.playbookId ? playbookById.get(t.playbookId) : undefined;
+    blocks.push(
+      playbook ? { ...withIdentity, playbookId: playbook.id, guide: snapshotPlaybook(playbook) } : withIdentity,
+    );
   }
 
   blocks.sort((a, b) => a.start - b.start || a.end - b.end);

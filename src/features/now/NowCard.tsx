@@ -8,6 +8,7 @@ interface Props {
   readonly now: NowState;
   readonly onComplete: (id: string) => void;
   readonly onSkip: (id: string) => void;
+  readonly onOpenGuide: (id: string) => void;
 }
 
 /**
@@ -15,7 +16,7 @@ interface Props {
  * (prescription, open time, recovery, catch-up) comes straight from NowState; the
  * card decides nothing. Motion is a single CSS fade, replayed on change via `key`.
  */
-export function NowCard({ now, onComplete, onSkip }: Props) {
+export function NowCard({ now, onComplete, onSkip, onOpenGuide }: Props) {
   const { current, next, mode, catchUp } = now;
 
   return (
@@ -34,6 +35,15 @@ export function NowCard({ now, onComplete, onSkip }: Props) {
           <p className="tabular mt-1 text-[13px] text-[var(--text-dim)]">
             {rangeLabel(current.start, current.end)}
           </p>
+
+          {current.guide && (
+            <button
+              onClick={() => onOpenGuide(current.id)}
+              className="mt-3 min-h-[44px] text-[14px] text-[var(--accent)]"
+            >
+              View guide →
+            </button>
+          )}
 
           <div className="mt-6 flex items-center gap-3">
             <button

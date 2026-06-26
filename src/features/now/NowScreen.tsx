@@ -5,9 +5,11 @@ import type { AtlasView, AtlasIntents } from './useNow';
 import { NowCard } from './NowCard';
 import { DailyClose } from '@/features/close/DailyClose';
 import { MoreSheet } from '@/features/data/MoreSheet';
+import { BlockGuide } from '@/features/execution/BlockGuide';
+import { PlaybookEditor } from '@/features/playbooks/PlaybookEditor';
 import { greeting, longDate } from '@/lib/format';
 
-type Sheet = 'none' | 'close' | 'more';
+type Sheet = 'none' | 'close' | 'more' | 'guide' | 'guides';
 
 /**
  * Mission control — and a calm one. One move in the centre, a quiet Floor line at
@@ -45,7 +47,12 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
       </header>
 
       <section className="mt-10 flex-1">
-        <NowCard now={now} onComplete={intents.complete} onSkip={intents.skip} />
+        <NowCard
+          now={now}
+          onComplete={intents.complete}
+          onSkip={intents.skip}
+          onOpenGuide={() => setSheet('guide')}
+        />
       </section>
 
       <footer className="mt-8 flex items-center justify-between border-t border-[var(--border)] pt-5">
@@ -90,9 +97,23 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
             await intents.changeSeason(s);
           }}
           onImported={() => void intents.refresh()}
+          onEditGuides={() => setSheet('guides')}
           onDismiss={() => setSheet('none')}
         />
       )}
+
+      {sheet === 'guide' && now.current && (
+        <BlockGuide
+          block={now.current}
+          minute={view.minute}
+          next={now.next ? { title: now.next.title, start: now.next.start } : null}
+          floor={now.floor}
+          intents={intents}
+          onClose={() => setSheet('none')}
+        />
+      )}
+
+      {sheet === 'guides' && <PlaybookEditor onClose={() => setSheet('none')} />}
     </main>
   );
 }

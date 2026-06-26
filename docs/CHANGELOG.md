@@ -8,6 +8,32 @@ from [FRICTION.md](./FRICTION.md)).
 This is single-user software; "release" means a production deploy of Atlas to the
 phone, not a public package.
 
+## [0.2.0] — 2026-06-26 — The execution experience
+
+### Added / changed
+- **The execution screen.** Tapping a block now opens a calm, information-dense
+  execution surface — not a document. It answers, without searching: the goal &
+  today's focus (rail), first-class time (start–end · remaining · progress), the
+  honestly-knowable next action (hero), the session shape, factual context (Floor),
+  and the natural handoff (afterwards / next block).
+- **Honesty-aware hero.** The current step is the hero only where Atlas genuinely
+  knows the sequence (Gym). For open work (Deep Work) it never fabricates a step:
+  today's focus is the hero, and when unset it asks for the one thing only you can
+  answer.
+- **Archetypes.** Gym is a guided sequence; Relationship and Class are posture /
+  capture (the focus is the hero, no checklist). Guide-less blocks are unchanged.
+- **Main Goal on every block.** The long-term identity is snapshotted onto each
+  instance so the rail can show it honestly.
+- Execution layer (Playbooks) — see [ADR 0013](./adr/0013-execution-playbooks.md).
+
+### Why
+Atlas felt "cheap" because it behaved like software that waits for you to think.
+The execution screen carries everything Atlas can honestly carry — and nothing it
+can't — leaving only the thinking that is uniquely yours. (The Atlas Principle.)
+
+### Friction that motivated it
+[FRICTION.md](./FRICTION.md) — "tapping a block felt like opening a document."
+
 ## [0.1.1] — 2026-06-25 — TODAY view
 
 ### Added

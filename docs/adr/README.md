@@ -26,6 +26,7 @@ Foundation). The product philosophy they implement lives in
 | [0010](./0010-floor-philosophy.md) | The Floor philosophy |
 | [0011](./0011-seasons.md) | Seasons |
 | [0012](./0012-daily-close-as-primary-sensor.md) | The Daily Close as the primary sensor |
+| [0013](./0013-execution-playbooks.md) | Execution layer — Playbooks |
 
 ## How to add a new ADR
 

@@ -10,6 +10,7 @@ interface Props {
   readonly season: Season;
   readonly onSeason: (s: Season) => void;
   readonly onImported: () => void;
+  readonly onEditGuides: () => void;
   readonly onDismiss: () => void;
 }
 
@@ -23,7 +24,7 @@ const SEASONS: ReadonlyArray<{ value: Season; label: string }> = [
 ];
 
 /** Season switching + data sovereignty. Pure dispatch — no decisions here. */
-export function MoreSheet({ season, onSeason, onImported, onDismiss }: Props) {
+export function MoreSheet({ season, onSeason, onImported, onEditGuides, onDismiss }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<string | null>(null);
 
@@ -68,6 +69,14 @@ export function MoreSheet({ season, onSeason, onImported, onDismiss }: Props) {
             </button>
           ))}
         </div>
+
+        <div className="mt-6 text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Guides</div>
+        <button
+          onClick={onEditGuides}
+          className="mt-3 min-h-[44px] w-full rounded-[var(--radius-sm)] border border-[var(--border)] px-4 text-left text-[14px] text-[var(--text)]"
+        >
+          Edit execution guides
+        </button>
 
         <div className="mt-6 text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Your data</div>
         <div className="mt-3 flex gap-2">

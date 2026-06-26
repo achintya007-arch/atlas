@@ -1,5 +1,6 @@
 import type { ISODate, Minutes } from './time';
 import type { Pillar } from './pillar';
+import type { BlockProgress, PlaybookSnapshot } from './playbook';
 
 /**
  * The kind of a block. Deliberately models *life*, not university — there is no
@@ -43,4 +44,12 @@ export interface Block {
   /** Whether this block counts toward the day's Floor (minimum successful day). */
   readonly isFloor: boolean;
   readonly status: BlockStatus;
+  /** The long-term goal this block ladders up to (the Main Goal). Snapshotted from the template. */
+  readonly identity?: string | undefined;
+  /** The playbook this block executes, if any. Copied from the template. */
+  readonly playbookId?: string | undefined;
+  /** Frozen guide content, snapshotted at generation. Immutable history. */
+  readonly guide?: PlaybookSnapshot | undefined;
+  /** Mutable, instance-specific execution state — frozen into the completion. */
+  readonly progress?: BlockProgress | undefined;
 }

@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Block, DailyClose, Template } from '@/core/types';
+import type { Block, DailyClose, Playbook, Template } from '@/core/types';
 import type { Season } from '@/core/types';
 import { CURRENT_SCHEMA_VERSION, type AtlasSnapshot } from './backup/schema';
 import { parseImport, serialize } from './backup/serialize';
@@ -35,6 +35,7 @@ export interface BackupRow {
  */
 export class AtlasDB extends Dexie {
   templates!: EntityTable<Template, 'id'>;
+  playbooks!: EntityTable<Playbook, 'id'>;
   instances!: EntityTable<Block, 'id'>;
   completions!: EntityTable<Completion, 'id'>;
   closes!: EntityTable<DailyClose, 'date'>;
@@ -43,8 +44,12 @@ export class AtlasDB extends Dexie {
 
   constructor() {
     super('atlas');
+    // Dexie version is kept in lockstep with the backup schema version. Bumping to
+    // 2 adds the `playbooks` store; existing data is preserved and the new
+    // instance/template fields are optional, so no upgrade function is needed.
     this.version(CURRENT_SCHEMA_VERSION).stores({
       templates: 'id, kind, active',
+      playbooks: 'id, version',
       instances: 'id, date, templateId, status',
       completions: 'id, instanceId, date',
       closes: 'date',
@@ -55,14 +60,15 @@ export class AtlasDB extends Dexie {
 
   /** Read the entire database into a plain snapshot. */
   async snapshot(): Promise<AtlasSnapshot> {
-    const [templates, instances, completions, closes, settings] = await Promise.all([
+    const [templates, playbooks, instances, completions, closes, settings] = await Promise.all([
       this.templates.toArray(),
+      this.playbooks.toArray(),
       this.instances.toArray(),
       this.completions.toArray(),
       this.closes.toArray(),
       this.settings.get('singleton'),
     ]);
-    return { templates, instances, completions, closes, settings: settings ?? null };
+    return { templates, playbooks, instances, completions, closes, settings: settings ?? null };
   }
 
   /** Export everything to a single versioned JSON string — the file that is mine. */
@@ -80,15 +86,16 @@ export class AtlasDB extends Dexie {
     if (!parsed.ok) return { ok: false, error: parsed.error };
 
     const safety = await this.exportJSON();
-    const { templates, instances, completions, closes, settings } = parsed.snapshot;
+    const { templates, playbooks, instances, completions, closes, settings } = parsed.snapshot;
 
     await this.transaction(
       'rw',
-      [this.templates, this.instances, this.completions, this.closes, this.settings, this.backups],
+      [this.templates, this.playbooks, this.instances, this.completions, this.closes, this.settings, this.backups],
       async () => {
         await this.backups.add({ createdAt: Date.now(), reason: 'pre-import', json: safety });
         await Promise.all([
           this.templates.clear(),
+          this.playbooks.clear(),
           this.instances.clear(),
           this.completions.clear(),
           this.closes.clear(),
@@ -96,6 +103,7 @@ export class AtlasDB extends Dexie {
         ]);
         await Promise.all([
           this.templates.bulkAdd(templates),
+          this.playbooks.bulkAdd(playbooks),
           this.instances.bulkAdd(instances),
           this.completions.bulkAdd(completions),
           this.closes.bulkAdd(closes),

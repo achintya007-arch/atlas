@@ -8,4 +8,6 @@ export { generateInstances } from './planning/generateInstances';
 export { evaluateFloor, type FloorStatus } from './floor/evaluateFloor';
 export { resolveNow, type NowState } from './now/resolveNow';
 export { projectDay, type TodayItem, type TimelineState } from './today/projectDay';
+export { snapshotPlaybook } from './playbook/snapshotPlaybook';
+export { executionState, type ExecutionState, type ExecutionStep } from './execution/executionState';
 export { seasonProfile } from './season/seasonProfiles';

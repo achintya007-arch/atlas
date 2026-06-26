@@ -44,4 +44,6 @@ export interface Template {
    * (e.g. "AI Engineer"). Surfaced on completion and in reflection, never nagged.
    */
   readonly identity?: string | undefined;
+  /** Optional reference to the reusable execution guide for blocks of this template. */
+  readonly playbookId?: string | undefined;
 }

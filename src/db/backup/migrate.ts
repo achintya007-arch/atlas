@@ -13,7 +13,10 @@ import { CURRENT_SCHEMA_VERSION, type AtlasExport } from './schema';
 type Migration = (data: unknown) => unknown;
 
 const MIGRATIONS: Record<number, Migration> = {
-  // 1: (data) => ...  // example: upgrade a v1 export to v2
+  // v1 → v2: the execution layer added Playbooks. Old exports have none; the new
+  // instance/template fields (playbookId/guide/progress) are all optional, so the
+  // only change needed is an empty playbooks collection.
+  1: (data) => ({ ...(data as Record<string, unknown>), playbooks: [] }),
 };
 
 export interface MigrationResult {

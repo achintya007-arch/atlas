@@ -40,6 +40,14 @@ Stopped for several seconds trying to understand the schedule.
 
 ## Entries
 
+### 2026-06-26
+
+Tapping a block to execute it.
+
+It opened like a document — a flat list of sections at equal weight. It informed me
+but didn't guide me; I had to read and decide instead of immediately knowing what to
+do. It felt like software made by developers, and it made me think.
+
 ### 2026-06-25
 
 Trying to actually use Atlas to run my day.
