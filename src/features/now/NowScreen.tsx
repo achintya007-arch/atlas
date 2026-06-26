@@ -1,23 +1,40 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { AtlasView, AtlasIntents } from './useNow';
-import { NowCard } from './NowCard';
 import { DailyClose } from '@/features/close/DailyClose';
 import { MoreSheet } from '@/features/data/MoreSheet';
 import { BlockGuide } from '@/features/execution/BlockGuide';
 import { PlaybookEditor } from '@/features/playbooks/PlaybookEditor';
+import { ClusterHome, DialHome, DeckHome, type HomeLayout } from '@/features/home/Home';
 import { greeting, longDate } from '@/lib/format';
 
 type Sheet = 'none' | 'close' | 'more' | 'guide' | 'guides';
 
+const LAYOUTS: Record<HomeLayout, (p: { view: AtlasView; intents: AtlasIntents; onOpenGuide: () => void }) => React.ReactNode> = {
+  cluster: ClusterHome,
+  dial: DialHome,
+  deck: DeckHome,
+};
+
 /**
- * Mission control — and a calm one. One move in the centre, a quiet Floor line at
- * the foot, the day's close within reach. Everything shown here is derived state
- * from the engine; this component renders and dispatches, nothing more.
+ * The home shell. It owns the sheets and the current home layout, and renders one
+ * of three dense cockpit bodies (Cluster / Dial / Flight deck) over the same honest
+ * engine state. The layout choice persists locally so it can be lived with.
  */
 export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIntents }) {
   const [sheet, setSheet] = useState<Sheet>('none');
+  const [layout, setLayout] = useState<HomeLayout>('cluster');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('atlas-home') as HomeLayout | null;
+    if (saved === 'cluster' || saved === 'dial' || saved === 'deck') setLayout(saved);
+  }, []);
+
+  const chooseLayout = (l: HomeLayout) => {
+    setLayout(l);
+    localStorage.setItem('atlas-home', l);
+  };
 
   if (!view.ready || view.now === null) {
     return (
@@ -28,14 +45,14 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
   }
 
   const { now } = view;
-  const floor = now.floor;
+  const Body = LAYOUTS[layout];
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-10">
+    <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-9">
       <header className="flex items-start justify-between">
         <div>
           <div className="text-[20px] font-semibold text-[var(--text)]">{greeting(view.minute)}.</div>
-          <div className="mt-1 text-[13px] text-[var(--text-dim)]">{longDate(view.date)}</div>
+          <div className="num mt-1 text-[12px] text-[var(--text-dim)]">{longDate(view.date)}</div>
         </div>
         <button
           onClick={() => setSheet('more')}
@@ -46,26 +63,11 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
         </button>
       </header>
 
-      <section className="mt-10 flex-1">
-        <NowCard
-          now={now}
-          onComplete={intents.complete}
-          onSkip={intents.skip}
-          onOpenGuide={() => setSheet('guide')}
-        />
+      <section className="mt-7 flex-1">
+        <Body view={view} intents={intents} onOpenGuide={() => setSheet('guide')} />
       </section>
 
-      <footer className="mt-8 flex items-center justify-between border-t border-[var(--border)] pt-5">
-        <div className="flex items-center gap-3">
-          <FloorDots required={floor.required} done={floor.done} met={floor.met} />
-          <span className="text-[12px] text-[var(--text-dim)]">
-            {floor.required === 0
-              ? 'No floor today'
-              : floor.met
-                ? 'Floor met — today counts'
-                : `Floor ${floor.done}/${floor.required}`}
-          </span>
-        </div>
+      <footer className="mt-8 flex items-center justify-end border-t border-[var(--border)] pt-5">
         <button
           onClick={() => setSheet('close')}
           className={`rounded-[var(--radius-sm)] px-4 py-2.5 text-[13px] font-medium ${
@@ -93,6 +95,8 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
       {sheet === 'more' && (
         <MoreSheet
           season={view.season}
+          layout={layout}
+          onLayout={chooseLayout}
           onSeason={async (s) => {
             await intents.changeSeason(s);
           }}
@@ -115,19 +119,5 @@ export function NowScreen({ view, intents }: { view: AtlasView; intents: AtlasIn
 
       {sheet === 'guides' && <PlaybookEditor onClose={() => setSheet('none')} />}
     </main>
-  );
-}
-
-function FloorDots({ required, done }: { required: number; done: number; met: boolean }) {
-  if (required === 0) return <span className="h-[10px] w-[3px] bg-[var(--text-faint)]" aria-hidden />;
-  return (
-    <div className="flex items-center gap-1" aria-hidden>
-      {Array.from({ length: required }).map((_, i) => (
-        <span
-          key={i}
-          className={`h-[10px] w-[3px] ${i < done ? 'bg-[var(--done)]' : 'bg-[var(--border-strong)]'}`}
-        />
-      ))}
-    </div>
   );
 }

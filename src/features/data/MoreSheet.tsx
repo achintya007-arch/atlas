@@ -5,9 +5,12 @@ import type { Season } from '@/core/types';
 import { todayISO } from '@/lib/clock';
 import { exportJSON, importJSON } from '@/lib/atlas/dayService';
 import { Sheet } from '@/ui/Sheet';
+import type { HomeLayout } from '@/features/home/Home';
 
 interface Props {
   readonly season: Season;
+  readonly layout: HomeLayout;
+  readonly onLayout: (l: HomeLayout) => void;
   readonly onSeason: (s: Season) => void;
   readonly onImported: () => void;
   readonly onEditGuides: () => void;
@@ -24,7 +27,7 @@ const SEASONS: ReadonlyArray<{ value: Season; label: string }> = [
 ];
 
 /** Season switching + data sovereignty. Pure dispatch — no decisions here. */
-export function MoreSheet({ season, onSeason, onImported, onEditGuides, onDismiss }: Props) {
+export function MoreSheet({ season, layout, onLayout, onSeason, onImported, onEditGuides, onDismiss }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<string | null>(null);
 
@@ -52,7 +55,23 @@ export function MoreSheet({ season, onSeason, onImported, onEditGuides, onDismis
 
   return (
     <Sheet label="Season and data" onDismiss={onDismiss}>
-      <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Season</div>
+      <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Home layout</div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {(['cluster', 'dial', 'deck'] as HomeLayout[]).map((l) => (
+          <button
+            key={l}
+            onClick={() => onLayout(l)}
+            aria-pressed={layout === l}
+            className={`min-h-[44px] rounded-[var(--radius-sm)] border px-2 text-[13px] capitalize ${
+              layout === l ? 'border-[var(--accent)] text-[var(--text)]' : 'border-[var(--border)] text-[var(--text-dim)]'
+            }`}
+          >
+            {l === 'deck' ? 'Deck' : l}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-6 text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)]">Season</div>
       <div className="mt-3 grid grid-cols-3 gap-2">
           {SEASONS.map((s) => (
             <button
