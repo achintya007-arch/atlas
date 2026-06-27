@@ -1,4 +1,4 @@
-import type { Block, BlockProgress, DailyClose, ISODate, Playbook, Season } from '@/core/types';
+import type { Block, BlockKind, BlockProgress, DailyClose, ISODate, Minutes, Pillar, Playbook, Season } from '@/core/types';
 import { generateInstances, snapshotPlaybook } from '@/core';
 import { db, type Completion, type Settings } from '@/db/atlas-db';
 import { SEMESTER7_TEMPLATES } from '@/db/seed/semester7';
@@ -179,6 +179,54 @@ export async function skipBlock(id: string): Promise<void> {
 export async function reopenBlock(id: string): Promise<void> {
   await db().transaction('rw', db().instances, db().completions, async () => {
     await setStatus(id, 'pending');
+    await db().completions.where('instanceId').equals(id).delete();
+  });
+}
+
+// ── Editing the day (impromptu, today only) ─────────────────────────────────
+// These mutate today's instances directly. They never touch templates, so an
+// ad-hoc change adjusts only today; tomorrow still regenerates from the routine.
+
+export interface NewBlock {
+  readonly title: string;
+  readonly start: Minutes;
+  readonly end: Minutes;
+  readonly kind?: BlockKind;
+  readonly pillar?: Pillar;
+  readonly isFloor?: boolean;
+}
+
+/** Add a one-off block to a day. Not linked to a template, so it never recurs. */
+export async function addBlock(date: ISODate, b: NewBlock): Promise<void> {
+  const id = `adhoc:${crypto.randomUUID()}:${date}`;
+  const block: Block = {
+    id,
+    templateId: id,
+    date,
+    kind: b.kind ?? 'buffer',
+    title: b.title,
+    pillar: b.pillar ?? 'mind',
+    start: b.start,
+    end: b.end,
+    fixed: false,
+    isFloor: b.isFloor ?? false,
+    status: 'pending',
+  };
+  await db().instances.add(block);
+}
+
+/** Retime or rename a block for today. The guide (if any) is left untouched. */
+export async function updateBlock(
+  id: string,
+  changes: { title?: string; start?: Minutes; end?: Minutes },
+): Promise<void> {
+  await db().instances.update(id, changes as Partial<Block>);
+}
+
+/** Remove a block from today, along with any completion it accrued. */
+export async function removeBlock(id: string): Promise<void> {
+  await db().transaction('rw', db().instances, db().completions, async () => {
+    await db().instances.delete(id);
     await db().completions.where('instanceId').equals(id).delete();
   });
 }

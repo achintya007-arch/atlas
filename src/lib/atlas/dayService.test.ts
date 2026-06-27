@@ -1,13 +1,16 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  addBlock,
   completeBlock,
   ensureDay,
   getPlaybook,
+  removeBlock,
   savePlaybook,
   seedIfEmpty,
   setObjective,
   toggleStep,
+  updateBlock,
 } from './dayService';
 import { db } from '@/db/atlas-db';
 import { executionState } from '@/core';
@@ -89,6 +92,25 @@ describe('dayService — execution layer flow', () => {
 
     // Class is capture → the focus ("capture the one key idea") is the hero.
     expect(executionState(find('cls-crypto-thu'), 610).hero.kind).toBe('focus');
+  });
+
+  it('edits the day impromptu: add, retime/rename, and remove a block', async () => {
+    await seedIfEmpty();
+    await ensureDay(TODAY);
+
+    await addBlock(TODAY, { title: 'Call home', start: 1290, end: 1320 });
+    const added = (await ensureDay(TODAY)).find((b) => b.title === 'Call home');
+    expect(added).toBeTruthy();
+    expect(added!.start).toBe(1290);
+    expect(added!.templateId.startsWith('adhoc:')).toBe(true);
+
+    await updateBlock(added!.id, { title: 'Call mom', start: 1300, end: 1335 });
+    const edited = await db().instances.get(added!.id);
+    expect(edited!.title).toBe('Call mom');
+    expect(edited!.start).toBe(1300);
+
+    await removeBlock(added!.id);
+    expect(await db().instances.get(added!.id)).toBeUndefined();
   });
 
   it('bumps version on save and round-trips playbooks through export/import', async () => {

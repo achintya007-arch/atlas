@@ -3,8 +3,12 @@
 import { useState } from 'react';
 import type { AtlasView, AtlasIntents } from '@/features/now/useNow';
 import type { TimelineState, TodayItem } from '@/core';
+import type { Block } from '@/core/types';
 import { minutesToLabel, longDate } from '@/lib/format';
 import { BlockGuide } from '@/features/execution/BlockGuide';
+import { EditBlockSheet } from './EditBlockSheet';
+
+type EditState = { mode: 'add' } | { mode: 'edit'; block: Block } | null;
 
 /**
  * TODAY — "where am I in today's journey?" A flat, calm projection of the same
@@ -15,6 +19,7 @@ import { BlockGuide } from '@/features/execution/BlockGuide';
 export function TodayScreen({ view, intents }: { view: AtlasView; intents: AtlasIntents }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [guideId, setGuideId] = useState<string | null>(null);
+  const [edit, setEdit] = useState<EditState>(null);
 
   if (!view.ready) {
     return (
@@ -30,14 +35,22 @@ export function TodayScreen({ view, intents }: { view: AtlasView; intents: Atlas
 
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-10 pt-6">
-      <header>
-        <div className="text-[20px] font-semibold text-[var(--text)]">Today</div>
-        <div className="mt-1 text-[13px] text-[var(--text-dim)]">{longDate(view.date)}</div>
-        <div className="mt-1 text-[12px] text-[var(--text-faint)]">
-          {items.length === 0
-            ? 'Nothing scheduled'
-            : `${done} of ${items.length} done${floor && floor.required > 0 ? ` · Floor ${floor.done}/${floor.required}` : ''}`}
+      <header className="flex items-start justify-between">
+        <div>
+          <div className="text-[20px] font-semibold text-[var(--text)]">Today</div>
+          <div className="num mt-1 text-[12px] text-[var(--text-dim)]">{longDate(view.date)}</div>
+          <div className="mt-1 text-[12px] text-[var(--text-faint)]">
+            {items.length === 0
+              ? 'Nothing scheduled'
+              : `${done} of ${items.length} done${floor && floor.required > 0 ? ` · Floor ${floor.done}/${floor.required}` : ''}`}
+          </div>
         </div>
+        <button
+          onClick={() => setEdit({ mode: 'add' })}
+          className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--text-dim)]"
+        >
+          + Add
+        </button>
       </header>
 
       <section className="mt-6 flex flex-col">
@@ -63,6 +76,7 @@ export function TodayScreen({ view, intents }: { view: AtlasView; intents: Atlas
                 setOpenId(null);
               }}
               onOpen={() => setGuideId(item.block.id)}
+              onEdit={() => setEdit({ mode: 'edit', block: item.block })}
             />
           ))
         )}
@@ -82,6 +96,16 @@ export function TodayScreen({ view, intents }: { view: AtlasView; intents: Atlas
             />
           ) : null;
         })()}
+
+      {edit && (
+        <EditBlockSheet
+          mode={edit.mode}
+          block={edit.mode === 'edit' ? edit.block : undefined}
+          defaultStart={view.minute}
+          intents={intents}
+          onClose={() => setEdit(null)}
+        />
+      )}
     </main>
   );
 }
@@ -102,6 +126,7 @@ function Row({
   onSkip,
   onReopen,
   onOpen,
+  onEdit,
 }: {
   item: TodayItem;
   open: boolean;
@@ -110,6 +135,7 @@ function Row({
   onSkip: () => void;
   onReopen: () => void;
   onOpen: () => void;
+  onEdit: () => void;
 }) {
   const { block, state } = item;
   const s = STATE[state];
@@ -145,6 +171,7 @@ function Row({
             </>
           )}
           {block.guide && <Action onClick={onOpen}>Open</Action>}
+          <Action onClick={onEdit}>Edit</Action>
         </div>
       )}
     </div>

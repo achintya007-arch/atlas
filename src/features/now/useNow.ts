@@ -5,10 +5,12 @@ import { resolveNow, projectDay, type NowState, type TodayItem } from '@/core';
 import type { DailyClose, ISODate, Season } from '@/core/types';
 import { nowMinutes, todayISO } from '@/lib/clock';
 import {
+  addBlock,
   completeBlock,
   ensureDay,
   getClose,
   getSeason,
+  removeBlock,
   reopenBlock,
   saveClose,
   seedIfEmpty,
@@ -17,6 +19,8 @@ import {
   setSeason,
   skipBlock,
   toggleStep,
+  updateBlock,
+  type NewBlock,
 } from '@/lib/atlas/dayService';
 
 export interface AtlasView {
@@ -39,6 +43,9 @@ export interface AtlasIntents {
   setObjective: (id: string, objective: string) => Promise<void>;
   toggleStep: (id: string, stepId: string) => Promise<void>;
   setNotes: (id: string, notes: string) => Promise<void>;
+  addBlock: (b: NewBlock) => Promise<void>;
+  updateBlock: (id: string, changes: { title?: string; start?: number; end?: number }) => Promise<void>;
+  removeBlock: (id: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -118,6 +125,18 @@ export function useNow(): { view: AtlasView; intents: AtlasIntents } {
     },
     setNotes: async (id, notes) => {
       await setNotes(id, notes);
+      await refresh();
+    },
+    addBlock: async (b) => {
+      await addBlock(todayISO(), b);
+      await refresh();
+    },
+    updateBlock: async (id, changes) => {
+      await updateBlock(id, changes);
+      await refresh();
+    },
+    removeBlock: async (id) => {
+      await removeBlock(id);
       await refresh();
     },
     refresh,
